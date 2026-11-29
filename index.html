@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple, beginner-friendly unit converter for length and weight measurements."
+    />
+    <title>Unit Converter</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="page-header">
+        <span class="eyebrow">Everyday measurements, made simple</span>
+        <h1>Unit Converter</h1>
+        <p>
+          Convert length and weight units instantly. Enter a value, choose your
+          units, and the answer updates as you type.
+        </p>
+      </header>
+
+      <section class="converter-grid" aria-label="Unit conversion tools">
+        <!-- Length converter -->
+        <article class="converter-card" aria-labelledby="length-title">
+          <div class="card-header">
+            <span class="category-icon" aria-hidden="true">L</span>
+            <div>
+              <h2 id="length-title">Length</h2>
+              <p>Meters, feet, miles, and more</p>
+            </div>
+          </div>
+
+          <div class="converter-fields">
+            <div class="field-group">
+              <label for="length-value">Value</label>
+              <input
+                type="text"
+                id="length-value"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="Enter a number"
+                aria-describedby="length-error"
+              />
+              <p class="error-message" id="length-error" role="alert"></p>
+            </div>
+
+            <div class="unit-grid">
+              <div class="field-group">
+                <label for="length-from">From</label>
+                <select id="length-from">
+                  <option value="m" selected>Meter (m)</option>
+                  <option value="km">Kilometer (km)</option>
+                  <option value="cm">Centimeter (cm)</option>
+                  <option value="mm">Millimeter (mm)</option>
+                  <option value="ft">Foot (ft)</option>
+                  <option value="in">Inch (in)</option>
+                  <option value="mi">Mile (mi)</option>
+                </select>
+              </div>
+
+              <button
+                class="swap-button"
+                type="button"
+                data-swap="length"
+                aria-label="Swap length units"
+                title="Swap units"
+              >
+                <span aria-hidden="true">⇄</span>
+              </button>
+
+              <div class="field-group">
+                <label for="length-to">To</label>
+                <select id="length-to">
+                  <option value="m">Meter (m)</option>
+                  <option value="km">Kilometer (km)</option>
+                  <option value="cm">Centimeter (cm)</option>
+                  <option value="mm">Millimeter (mm)</option>
+                  <option value="ft" selected>Foot (ft)</option>
+                  <option value="in">Inch (in)</option>
+                  <option value="mi">Mile (mi)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="result-box" aria-live="polite">
+              <span class="result-label">Result</span>
+              <output id="length-result" for="length-value length-from length-to">—</output>
+            </div>
+          </div>
+        </article>
+
+        <!-- Weight converter -->
+        <article class="converter-card" aria-labelledby="weight-title">
+          <div class="card-header">
+            <span class="category-icon category-icon--accent" aria-hidden="true">W</span>
+            <div>
+              <h2 id="weight-title">Weight</h2>
+              <p>Kilograms, pounds, ounces, and more</p>
+            </div>
+          </div>
+
+          <div class="converter-fields">
+            <div class="field-group">
+              <label for="weight-value">Value</label>
+              <input
+                type="text"
+                id="weight-value"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="Enter a number"
+                aria-describedby="weight-error"
+              />
+              <p class="error-message" id="weight-error" role="alert"></p>
+            </div>
+
+            <div class="unit-grid">
+              <div class="field-group">
+                <label for="weight-from">From</label>
+                <select id="weight-from">
+                  <option value="kg" selected>Kilogram (kg)</option>
+                  <option value="g">Gram (g)</option>
+                  <option value="mg">Milligram (mg)</option>
+                  <option value="lb">Pound (lb)</option>
+                  <option value="oz">Ounce (oz)</option>
+                </select>
+              </div>
+
+              <button
+                class="swap-button"
+                type="button"
+                data-swap="weight"
+                aria-label="Swap weight units"
+                title="Swap units"
+              >
+                <span aria-hidden="true">⇄</span>
+              </button>
+
+              <div class="field-group">
+                <label for="weight-to">To</label>
+                <select id="weight-to">
+                  <option value="kg">Kilogram (kg)</option>
+                  <option value="g">Gram (g)</option>
+                  <option value="mg">Milligram (mg)</option>
+                  <option value="lb" selected>Pound (lb)</option>
+                  <option value="oz">Ounce (oz)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="result-box" aria-live="polite">
+              <span class="result-label">Result</span>
+              <output id="weight-result" for="weight-value weight-from weight-to">—</output>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="reset-row">
+        <button class="reset-button" type="button" id="reset-all">Reset all fields</button>
+      </div>
+    </main>
+  </body>
+</html>
